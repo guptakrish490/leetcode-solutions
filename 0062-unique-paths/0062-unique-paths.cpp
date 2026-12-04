@@ -1,22 +1,18 @@
 class Solution {
 public:
-    int f(int i, int j, vector<vector<int>>& dp) {
-        if (i == 0 && j == 0)
-            return 1;
-
-        if (i < 0)
-            return 0;
-        if (j < 0)
-            return 0;
-
-        if (dp[i][j] != -1)
-            return dp[i][j];
-
-        return dp[i][j] = f(i - 1, j, dp) + f(i, j - 1, dp);
-    }
-
     int uniquePaths(int m, int n) {
-        vector<vector<int>> dp(m + 1, vector<int>(n + 1, -1));
-        return f(m - 1, n - 1, dp);
+        vector<int> dp(n, 1);
+
+        for (int i = 1; i < m; i++) {
+            vector<int> temp(n, 1);
+
+            for (int j = 1; j < n; j++) {
+                temp[j] = dp[j] + temp[j - 1];
+            }
+
+            dp = temp;
+        }
+
+        return dp[n-1];
     }
 };
