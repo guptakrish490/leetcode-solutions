@@ -1,68 +1,31 @@
 class Solution {
 public:
-    int secondMini(vector<int>& arr, int minIdx) {
-        int n = arr.size();
-
-        int firstMin = 1e9;
-
-        for (int i = 0; i < n; i++) {
-            if (arr[i] < firstMin) {
-                firstMin = arr[i];
-                minIdx = i;
-            }
-        }
-
-        int secondMin = 1e9;
-
-        for (int j = 0; j < n; j++) {
-            if (j == minIdx)
-                continue;
-            secondMin = min(secondMin, arr[j]);
-        }
-
-        return secondMin;
-    }
-
     int minFallingPathSum(vector<vector<int>>& grid) {
         int n = grid.size();
-        vector<int> prev(n, 0);
+        int minPathSum = INT_MAX;
 
-        for (int i = 0; i < n; i++) {
-            prev[i] = grid[0][i];
+        vector<vector<int>> dp(n, vector<int>(n, 0));
+
+        for (int j = 0; j < n; j++) {
+            dp[0][j] = grid[0][j];
         }
-
-        int minPathSum = 1e9;
 
         for (int i = 1; i < n; i++) {
-            vector<int> curr(n);
-            int min1 = INT_MAX, min2 = INT_MAX, minIdx = -1;
-
             for (int j = 0; j < n; j++) {
-                if (prev[j] < min1) {
-                    min2 = min1;
-                    min1 = prev[j];
-                    minIdx = j;
-                } else if (prev[j] < min2) {
-                    min2 = prev[j];
+
+                int best = INT_MAX;
+
+                for (int k = 0; k < n; k++) {
+                    if (k == j)
+                        continue;
+
+                    best = min(best, dp[i - 1][k]);
                 }
+
+                dp[i][j] = grid[i][j] + best;
             }
-
-            for (int j = 0; j < n; j++) {
-                if (minIdx == j)
-                    curr[j] = min2;
-                else
-                    curr[j] = min1;
-
-                curr[j] += grid[i][j];
-            }
-
-            prev = curr;
         }
 
-        for (int i = 0; i < n; i++) {
-            minPathSum = min(minPathSum, prev[i]);
-        }
-
-        return minPathSum;
+        return *min_element(dp[n - 1].begin(), dp[n - 1].end());
     }
 };
