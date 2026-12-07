@@ -2,7 +2,6 @@ class Solution {
 public:
     int minimumTotal(vector<vector<int>>& triangle) {
         int n = triangle.size();
-        int minPathSum = INT_MAX;
 
         vector<vector<int>> dp(n);
         for (int i = 0; i < n; i++)
@@ -22,12 +21,6 @@ public:
             }
         }
 
-        for (int k = 0; k < n; k++) {
-
-            int pathSum = dp[n - 1][k];
-            minPathSum = min(minPathSum, pathSum);
-        }
-
-        return minPathSum;
+        return *min_element(dp[n - 1].begin(), dp[n - 1].end());
     }
 };
