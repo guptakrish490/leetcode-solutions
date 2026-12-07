@@ -3,24 +3,23 @@ public:
     int minimumTotal(vector<vector<int>>& triangle) {
         int n = triangle.size();
 
-        vector<vector<int>> dp(n);
-        for (int i = 0; i < n; i++)
-            dp[i].resize(i + 1);
+        vector<int> dp(n, 0);
 
-        dp[0][0] = triangle[0][0];
-        for (int l = 1; l < n; l++) {
-            dp[l][0] = triangle[l][0] + dp[l - 1][0];
-        }
-        for (int l = 1; l < n; l++) {
-            dp[l][l] = triangle[l][l] + dp[l - 1][l - 1];
-        }
+        dp[0] = triangle[0][0];
 
-        for (int i = 2; i < n; i++) {
+        for (int i = 1; i < n; i++) {
+            vector<int> temp(n);
+
+            temp[0] = dp[0] + triangle[i][0];
+            temp[i] = dp[i - 1] + triangle[i][i];
+
             for (int j = 1; j < i; j++) {
-                dp[i][j] = triangle[i][j] + min(dp[i - 1][j], dp[i - 1][j - 1]);
+                temp[j] = triangle[i][j] + min(dp[j], dp[j - 1]);
             }
+
+            dp = temp;
         }
 
-        return *min_element(dp[n - 1].begin(), dp[n - 1].end());
+        return *min_element(dp.begin(), dp.end());
     }
 };
