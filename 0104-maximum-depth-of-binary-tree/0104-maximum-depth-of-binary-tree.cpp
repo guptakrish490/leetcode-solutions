@@ -6,20 +6,19 @@
  *     TreeNode *right;
  *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
  *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left),
+ * right(right) {}
  * };
  */
 class Solution {
 public:
-    // int traverse(TreeNode* root){
-    //     if(!root) return 0;
-
-    //     return 1+max(traverse(root->left),traverse(root->right));
-    // }
-
     int maxDepth(TreeNode* root) {
-        if(!root) return 0;
+        if (root == nullptr)
+            return 0;
 
-        return 1+max(maxDepth(root->left),maxDepth(root->right));
+        if (root->left == nullptr && root->right == nullptr)
+            return 1;
+
+        return 1 + max(maxDepth(root->left), maxDepth(root->right));
     }
 };
