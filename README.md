@@ -83,6 +83,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1962-remove-stones-to-minimize-the-total](https://github.com/guptakrish490/leetcode-solutions/tree/master/1962-remove-stones-to-minimize-the-total) |
 | [2542-maximum-subsequence-score](https://github.com/guptakrish490/leetcode-solutions/tree/master/2542-maximum-subsequence-score) |
 | [2558-take-gifts-from-the-richest-pile](https://github.com/guptakrish490/leetcode-solutions/tree/master/2558-take-gifts-from-the-richest-pile) |
+| [3842-toggle-light-bulbs](https://github.com/guptakrish490/leetcode-solutions/tree/master/3842-toggle-light-bulbs) |
 ## Hash Table
 |  |
 | ------- |
@@ -103,6 +104,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0721-accounts-merge](https://github.com/guptakrish490/leetcode-solutions/tree/master/0721-accounts-merge) |
 | [0740-delete-and-earn](https://github.com/guptakrish490/leetcode-solutions/tree/master/0740-delete-and-earn) |
 | [0947-most-stones-removed-with-same-row-or-column](https://github.com/guptakrish490/leetcode-solutions/tree/master/0947-most-stones-removed-with-same-row-or-column) |
+| [3842-toggle-light-bulbs](https://github.com/guptakrish490/leetcode-solutions/tree/master/3842-toggle-light-bulbs) |
 ## Sorting
 |  |
 | ------- |
@@ -121,6 +123,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0721-accounts-merge](https://github.com/guptakrish490/leetcode-solutions/tree/master/0721-accounts-merge) |
 | [0973-k-closest-points-to-origin](https://github.com/guptakrish490/leetcode-solutions/tree/master/0973-k-closest-points-to-origin) |
 | [2542-maximum-subsequence-score](https://github.com/guptakrish490/leetcode-solutions/tree/master/2542-maximum-subsequence-score) |
+| [3842-toggle-light-bulbs](https://github.com/guptakrish490/leetcode-solutions/tree/master/3842-toggle-light-bulbs) |
 ## String
 |  |
 | ------- |
@@ -493,6 +496,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [2558-take-gifts-from-the-richest-pile](https://github.com/guptakrish490/leetcode-solutions/tree/master/2558-take-gifts-from-the-richest-pile) |
+| [3842-toggle-light-bulbs](https://github.com/guptakrish490/leetcode-solutions/tree/master/3842-toggle-light-bulbs) |
 | [3894-traffic-signal-color](https://github.com/guptakrish490/leetcode-solutions/tree/master/3894-traffic-signal-color) |
 ## Graph Theory
 |  |
